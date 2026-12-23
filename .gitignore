@@ -1,0 +1,153 @@
+# ==========================================
+# Ignoring Python Files and Directories
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# ==========================================
+# Ignoring Python Builds and Distributions
+# ==========================================
+build/
+dist/
+wheels/
+*.egg
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ==========================================
+# Ignoring Python Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Ignoring Database Files
+# ==========================================
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# ==========================================
+# Ignoring Uploaded Media Files
+# ==========================================
+media/
+
+# ==========================================
+# Ignoring Collected Static Files
+# ==========================================
+staticfiles/
+
+# ==========================================
+# Ignoring Local Django Settings
+# ==========================================
+local_settings.py
+
+# ==========================================
+# Ignoring Django Logs
+# ==========================================
+*.log
+
+# ==========================================
+# Ignoring Environment Variables and Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+
+# ==========================================
+# Ignoring Secret and Private Key Files
+# ==========================================
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# ==========================================
+# Ignoring Service Sccount Credentials
+# ==========================================
+service-account*.json
+*-credentials.json
+credentials*.json
+
+# ==========================================
+# Ignoring Testing & Coverage Files
+# ==========================================
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+nosetests.xml
+junit.xml
+test-results/
+
+# ==========================================
+# Ignoring Type Checking & Linting Files
+# ==========================================
+.mypy_cache/
+.dmypy.json
+.pyre/
+.ruff_cache/
+.pytype/
+.pyright/
+
+# ==========================================
+# Ignoring Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Ignoring Task Queues & Background Jobs
+# ==========================================
+celerybeat-schedule
+celerybeat.pid
+
+# ==========================================
+# Ignoring IDEs & Editors
+# ==========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Ignoring Operating System Files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Ignoring Logs & Temporary Files
+# ==========================================
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.old
+
+# ==========================================
+# Ignoring Documentation Build
+# ==========================================
+docs/_build/
+site/
