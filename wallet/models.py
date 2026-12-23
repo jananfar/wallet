@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.db import models
 
-MAX_BALANCE = 10**15
+MAX_BALANCE = 10**9
 
 
 class Wallet(models.Model):
