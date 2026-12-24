@@ -1,7 +1,14 @@
 from django.conf import settings
 from django.db import models
 
-MAX_BALANCE = 10**9
+CURRENCY = "IRR"
+MAX_BALANCE = 1_000_000_000
+MIN_TRANSACTION_AMOUNT = 10_000
+
+
+class Operation(models.TextChoices):
+    CREDIT = "credit", "Credit"
+    DEBIT = "debit", "Debit"
 
 
 class Wallet(models.Model):
@@ -23,4 +30,43 @@ class Wallet(models.Model):
                 condition=models.Q(balance__range=(0, MAX_BALANCE)),
                 name="wallet_balance_range",
             )
+        ]
+
+
+class LedgerEntry(models.Model):
+    wallet = models.ForeignKey(Wallet, on_delete=models.PROTECT, related_name="entries")
+    sequence = models.PositiveBigIntegerField()
+    operation = models.CharField(max_length=6, choices=Operation.choices)
+    amount = models.BigIntegerField()
+    balance_before = models.BigIntegerField()
+    balance_after = models.BigIntegerField()
+    idempotency_key = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-sequence"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["wallet", "sequence"], name="ledger_sequence"
+            ),
+            models.UniqueConstraint(
+                fields=["wallet", "idempotency_key"], name="ledger_request"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__range=(MIN_TRANSACTION_AMOUNT, MAX_BALANCE))
+                & models.Q(balance_before__range=(0, MAX_BALANCE))
+                & models.Q(balance_after__range=(0, MAX_BALANCE)),
+                name="ledger_ranges",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    operation=Operation.CREDIT,
+                    balance_after=models.F("balance_before") + models.F("amount"),
+                )
+                | models.Q(
+                    operation=Operation.DEBIT,
+                    balance_after=models.F("balance_before") - models.F("amount"),
+                ),
+                name="ledger_arithmetic",
+            ),
         ]
