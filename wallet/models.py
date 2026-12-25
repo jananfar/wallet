@@ -1,9 +1,7 @@
 from django.conf import settings
 from django.db import models
 
-CURRENCY = "IRR"
-MAX_BALANCE = 1_000_000_000
-MIN_TRANSACTION_AMOUNT = 10_000
+from .constants import MAX_BALANCE, MIN_TRANSACTION_AMOUNT
 
 
 class Operation(models.TextChoices):
@@ -68,5 +66,9 @@ class LedgerEntry(models.Model):
                     balance_after=models.F("balance_before") - models.F("amount"),
                 ),
                 name="ledger_arithmetic",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(sequence__gte=1),
+                name="ledger_sequence_positive",
             ),
         ]

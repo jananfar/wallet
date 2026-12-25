@@ -1,0 +1,9 @@
+import re
+
+CURRENCY = "IRR"
+
+MAX_BALANCE = 1_000_000_000
+
+MIN_TRANSACTION_AMOUNT = 10_000
+
+IDEMPOTENCY_KEY_FORMAT = re.compile(r"[A-Za-z0-9._-]{1,64}")
