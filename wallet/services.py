@@ -27,7 +27,7 @@ def post_entry(*, user, operation, amount, idempotency_key):
 
     if operation == Operation.CREDIT and not user.has_perm("wallet.can_credit"):
         raise WalletError(
-            "permission_denied", "user does not have permission to credit wallets."
+            "credit_forbidden", "user does not have permission to credit wallets."
         )
 
     with transaction.atomic():
@@ -37,7 +37,7 @@ def post_entry(*, user, operation, amount, idempotency_key):
         if previous is not None:
             if previous.operation != operation or previous.amount != amount:
                 raise WalletError(
-                    "conflicting_request",
+                    "key_conflict",
                     "a previous request with the same idempotency key has different parameters.",
                 )
             return Posting(entry=previous, replayed=True)
@@ -62,7 +62,7 @@ def post_entry(*, user, operation, amount, idempotency_key):
 
         if after > MAX_BALANCE:
             raise WalletError(
-                "balance_limit_exceeded",
+                "balance_limit",
                 "wallet balance cannot exceed the maximum limit.",
             )
 
