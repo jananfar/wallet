@@ -1,8 +1,8 @@
 from .constants import (
     CURRENCY,
+    IDEMPOTENCY_KEY_FORMAT,
     MAX_BALANCE,
     MIN_TRANSACTION_AMOUNT,
-    IDEMPOTENCY_KEY_FORMAT,
 )
 
 

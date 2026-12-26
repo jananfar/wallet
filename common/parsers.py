@@ -1,7 +1,8 @@
 import codecs
-from rest_framework.utils import json
+
 from rest_framework.exceptions import ParseError
 from rest_framework.parsers import JSONParser, get_encoding
+from rest_framework.utils import json
 
 
 def unique_object(pairs):

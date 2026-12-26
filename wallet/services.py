@@ -1,9 +1,10 @@
 from dataclasses import dataclass
+
 from django.db import transaction
 
-from .models import Operation, Wallet, LedgerEntry
 from .constants import MAX_BALANCE, MIN_TRANSACTION_AMOUNT
 from .domain import WalletError, validate_amount, validate_idempotency_key
+from .models import LedgerEntry, Operation, Wallet
 
 
 @dataclass(frozen=True)

@@ -2,12 +2,11 @@ from rest_framework import status
 from rest_framework.response import Response
 
 from common.views import BaseAPIView
-from common.parsers import UniqueJSONParser
 
 from .constants import CURRENCY
-from .models import Operation, Wallet, LedgerEntry
+from .models import LedgerEntry, Operation, Wallet
+from .serializers import EntrySerializer, HistoryQuery, read_amount
 from .services import post_entry, verify_wallet_ledger
-from .serializers import read_amount, EntrySerializer, HistoryQuery
 
 
 class BalanceView(BaseAPIView):
@@ -22,7 +21,6 @@ class BalanceView(BaseAPIView):
 
 
 class PostEntryView(BaseAPIView):
-    parser_classes = [UniqueJSONParser]
     operation = None
 
     def post(self, request):

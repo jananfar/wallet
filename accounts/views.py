@@ -1,15 +1,13 @@
 from django.contrib.auth import get_user_model
-from django.db import transaction, IntegrityError
-
+from django.db import IntegrityError, transaction
 from rest_framework import status
-from rest_framework.response import Response
-from rest_framework.permissions import AllowAny
 from rest_framework.authtoken.models import Token
-from rest_framework.exceptions import ValidationError
 from rest_framework.authtoken.serializers import AuthTokenSerializer
+from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
 
 from common.views import BaseAPIView
-from common.parsers import UniqueJSONParser
 
 from .serializers import RegisterSerializer
 
@@ -19,7 +17,6 @@ User = get_user_model()
 class PublicAuthView(BaseAPIView):
     authentication_classes = []
     permission_classes = [AllowAny]
-    parser_classes = [UniqueJSONParser]
 
     def get_credentials(self, request):
         data = request.data

@@ -1,4 +1,5 @@
 import logging
+
 from django.db import OperationalError
 from rest_framework import exceptions
 from rest_framework.response import Response
