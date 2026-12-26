@@ -15,6 +15,7 @@ STATUS_BY_CODE = {
     "balance_limit": 409,
     "key_conflict": 409,
     "credit_forbidden": 403,
+    "wallet_not_found": 404,
     "ledger_mismatch": 409,
 }
 

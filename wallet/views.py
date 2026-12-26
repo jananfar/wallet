@@ -4,14 +4,14 @@ from rest_framework.response import Response
 from common.views import BaseAPIView
 
 from .constants import CURRENCY
-from .models import LedgerEntry, Operation, Wallet
+from .models import Operation
 from .serializers import EntrySerializer, HistoryQuery, read_amount
-from .services import post_entry, verify_wallet_ledger
+from .services import get_wallet, post_entry, verify_wallet_ledger
 
 
 class BalanceView(BaseAPIView):
     def get(self, request):
-        wallet = Wallet.objects.get(user_id=request.user.pk)
+        wallet = get_wallet(user=request.user)
         data = {
             "balance": wallet.balance,
             "currency": CURRENCY,
@@ -59,7 +59,7 @@ class HistoryView(BaseAPIView):
         params.is_valid(raise_exception=True)
         limit = params.validated_data["limit"]
         before = params.validated_data.get("before")
-        query = LedgerEntry.objects.filter(wallet__user_id=request.user.pk)
+        query = get_wallet(user=request.user).entries.all()
 
         if before is not None:
             query = query.filter(sequence__lt=before)

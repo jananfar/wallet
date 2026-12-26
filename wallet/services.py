@@ -17,6 +17,16 @@ class ReconciliationError(Exception):
     pass
 
 
+def get_wallet(*, user, lock=False):
+    wallets = Wallet.objects.select_for_update() if lock else Wallet.objects.all()
+
+    try:
+        return wallets.get(user_id=user.pk)
+
+    except Wallet.DoesNotExist as exc:
+        raise WalletError("wallet_not_found", "Wallet not found.") from exc
+
+
 def post_entry(*, user, operation, amount, idempotency_key):
     validate_amount(amount)
     validate_idempotency_key(idempotency_key)
@@ -32,7 +42,7 @@ def post_entry(*, user, operation, amount, idempotency_key):
         )
 
     with transaction.atomic():
-        wallet = Wallet.objects.select_for_update().get(user_id=user.pk)
+        wallet = get_wallet(user=user, lock=True)
         previous = wallet.entries.filter(idempotency_key=idempotency_key).first()
 
         if previous is not None:
@@ -86,7 +96,7 @@ def post_entry(*, user, operation, amount, idempotency_key):
 
 @transaction.atomic
 def verify_wallet_ledger(*, user):
-    wallet = Wallet.objects.select_for_update().get(user_id=user.pk)
+    wallet = get_wallet(user=user, lock=True)
     running = count = 0
 
     for entry in wallet.entries.order_by("sequence").iterator(chunk_size=500):
