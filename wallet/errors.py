@@ -78,7 +78,7 @@ def api_exception_handler(exc, context):
             {
                 "error": {
                     "code": "database_unavailable",
-                    "message": "Retry later with the same key.",
+                    "message": "Retry later. For wallet updates, reuse the same Idempotency-Key.",
                 }
             },
             status=503,
