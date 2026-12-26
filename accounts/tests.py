@@ -9,16 +9,17 @@ User = get_user_model()
 
 class AccountTests(APITestCase):
     def setUp(self):
-        self.data = {"username": "amirrezajananfar", "password": "@Hua1234#"}
+        self.data = {"username": "account_test", "password": "Example-Only-726!"}
 
     def test_registration_creates_a_wallet_and_an_ordinary_account(self):
         response = self.client.post("/api/auth/register/", self.data, format="json")
 
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response["Cache-Control"], "no-store")
+        self.assertEqual(response.data["username"], self.data["username"])
         self.assertNotIn("password", response.data)
 
-        user = User.objects.get(username="amirrezajananfar")
+        user = User.objects.get(username=self.data["username"])
 
         self.assertTrue(user.check_password(self.data["password"]))
         self.assertFalse(user.has_perm("wallet.can_credit"))
@@ -56,7 +57,7 @@ class AccountTests(APITestCase):
 
     def test_login_requires_password(self):
         response = self.client.post(
-            "/api/auth/login/", {"username": "amirrezajananfar"}, format="json"
+            "/api/auth/login/", {"username": self.data["username"]}, format="json"
         )
 
         self.assertEqual(response.status_code, 400)

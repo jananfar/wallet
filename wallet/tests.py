@@ -162,6 +162,34 @@ class LedgerTests(APITestCase):
 
         self.assert_state(50000, 1)
 
+    def test_retry_after_a_debit_returns_the_original_credit(self):
+        credit = self.send("credit", 50000, "in-1")
+        self.assertEqual(credit.status_code, 201)
+        self.assertEqual(credit["Idempotency-Replayed"], "false")
+        self.assertEqual(self.send("debit", 10000, "out-1").status_code, 201)
+
+        replay = self.send("credit", 50000, "in-1")
+
+        self.assertEqual(replay.status_code, 200)
+        self.assertEqual(replay["Idempotency-Replayed"], "true")
+        self.assertEqual(replay.json(), credit.json())
+        self.assertEqual(replay.data["balance_after"], 50000)
+        self.assertEqual(self.client.get("/api/wallet/").data["balance"], 40000)
+        self.assert_state(40000, 2)
+
+    def test_declined_debit_can_be_retried_after_a_deposit(self):
+        denied = self.send("debit", 10000, "out-1")
+        self.assertEqual(denied.status_code, 409)
+        self.assertEqual(denied.data["error"]["code"], "insufficient_funds")
+        self.assert_state(0, 0)
+
+        self.assertEqual(self.send("credit", 20000, "in-1").status_code, 201)
+        accepted = self.send("debit", 10000, "out-1")
+
+        self.assertEqual(accepted.status_code, 201)
+        self.assertEqual(accepted["Idempotency-Replayed"], "false")
+        self.assert_state(10000, 2)
+
     def test_verify_detects_a_missing_earlier_entry(self):
         self.assertEqual(self.send("credit", 50000, "in-1").status_code, 201)
         self.assertEqual(self.send("debit", 10000, "out-1").status_code, 201)
